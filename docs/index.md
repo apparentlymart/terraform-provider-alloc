@@ -1,20 +1,33 @@
-# "memory" provider
+# "Allocation" provider for OpenTofu and Terraform
 
-This is a utility provider that provides a resource type that can act as a
-memory cell that retains a value in the state until it's explicitly overwritten.
+This is a provider plugin for OpenTofu and Terraform which provides a utility
+for matching available values with requests for values, remembering which
+have already been allocated as part of the state of a resource instance so
+that there's no external storage needed.
 
-This provider requires Terraform v1.11 or later, because it uses both ephemeral
-values and write-only attributes.
-
-To use this provider you must declare it as required by each module that will
-declare a `memory` resource:
+For example, you could use this provider to allocate IP addresses from a
+particular subnet prefix as a small-scale IP address numbering scheme, in
+situations where a traditional remote IPAM solution would be too heavyweight:
 
 ```hcl
 terraform {
   required_providers {
     memory = {
-      source = "apparentlymart/memory"
+      source = "apparentlymart/alloc"
     }
   }
 }
+
+resource "alloc" "ip_addrs" {
+  available = {
+    for n in range(1, 256) : ".${n}" => cidrhost("192.168.0.0/24", n)
+  }
+  requests = [
+    "foo",
+    "bar",
+    "baz",
+  ]
+}
 ```
+
+For more information, refer to [the `alloc` resource type](./resources/alloc.md).

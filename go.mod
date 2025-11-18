@@ -1,9 +1,9 @@
-module github.com/apparentlymart/terraform-provider-memory
+module github.com/apparentlymart/terraform-provider-alloc
 
 go 1.24.0
 
 require (
-	github.com/zclconf/go-cty v1.16.2
+	github.com/zclconf/go-cty v1.17.0
 	go.rpcplugin.org/rpcplugin v0.3.1
 	google.golang.org/grpc v1.71.0
 	google.golang.org/protobuf v1.36.5

@@ -3,10 +3,11 @@ package main
 import (
 	"log"
 
-	"github.com/apparentlymart/terraform-provider-memory/internal/memory"
-	"github.com/apparentlymart/terraform-provider-memory/internal/tfplugin6"
 	"go.rpcplugin.org/rpcplugin"
 	"google.golang.org/grpc"
+
+	"github.com/apparentlymart/terraform-provider-alloc/internal/alloc"
+	"github.com/apparentlymart/terraform-provider-alloc/internal/tfplugin6"
 )
 
 // protocolVersion1 is an implementation of rpcplugin.ServerVersion that implements
@@ -19,6 +20,6 @@ type protocolVersion6 struct {
 var _ rpcplugin.ServerVersion = protocolVersion6{}
 
 func (p protocolVersion6) RegisterServer(server *grpc.Server) error {
-	tfplugin6.RegisterProviderServer(server, memory.NewProvider(p.logger))
+	tfplugin6.RegisterProviderServer(server, alloc.NewProvider(p.logger))
 	return nil
 }
